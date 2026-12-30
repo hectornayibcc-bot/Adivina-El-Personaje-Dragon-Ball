@@ -1,0 +1,165 @@
+# Imágenes de los personajes
+
+Sube aquí cada imagen con el nombre exacto de la lista (sirve .png, .jpg o .webp). El juego la muestra sola.
+
+- Goku: `goku.png`
+- Bulma: `bulma.png`
+- Maestro Roshi: `maestro-roshi.png`
+- Krilin: `krilin.png`
+- Yamcha: `yamcha.png`
+- Ten Shin Han: `ten-shin-han.png`
+- Chaoz: `chaoz.png`
+- Oolong: `oolong.png`
+- Puar: `puar.png`
+- Lunch: `lunch.png`
+- Milk: `milk.png`
+- Ox Satán: `ox-satan.png`
+- Abuelo Gohan: `abuelo-gohan.png`
+- Uranai Baba: `uranai-baba.png`
+- Umigame: `umigame.png`
+- Maestro Karin: `maestro-karin.png`
+- Yajirobe: `yajirobe.png`
+- Kami-sama: `kami-sama.png`
+- Mr. Popo: `mr-popo.png`
+- Piccolo: `piccolo.png`
+- Piccolo Daimaku: `piccolo-daimaku.png`
+- Tambourine: `tambourine.png`
+- Pilaf: `pilaf.png`
+- Shu: `shu.png`
+- Mai: `mai.png`
+- Tao Pai Pai: `tao-pai-pai.png`
+- Maestro Tsuru: `maestro-tsuru.png`
+- Comandante Red: `comandante-red.png`
+- General Blue: `general-blue.png`
+- Androide 8: `androide-8.png`
+- Arale: `arale.png`
+- Upa: `upa.png`
+- Bora: `bora.png`
+- Nam: `nam.png`
+- Jackie Chun: `jackie-chun.png`
+- Shen Long: `shen-long.png`
+- Gohan: `gohan.png`
+- Vegeta: `vegeta.png`
+- Raditz: `raditz.png`
+- Nappa: `nappa.png`
+- Bardock: `bardock.png`
+- Rey Vegeta: `rey-vegeta.png`
+- Saibaman: `saibaman.png`
+- Kaio-sama del Norte: `kaio-sama-del-norte.png`
+- Bubbles: `bubbles.png`
+- Gregory: `gregory.png`
+- Enma Daio: `enma-daio.png`
+- Freezer: `freezer.png`
+- Rey Cold: `rey-cold.png`
+- Zarbon: `zarbon.png`
+- Dodoria: `dodoria.png`
+- Cui: `cui.png`
+- Capitán Ginyu: `capitan-ginyu.png`
+- Recoome: `recoome.png`
+- Burter: `burter.png`
+- Jeice: `jeice.png`
+- Guldo: `guldo.png`
+- Dende: `dende.png`
+- Nail: `nail.png`
+- Gran Patriarca: `gran-patriarca.png`
+- Porunga: `porunga.png`
+- Trunks del Futuro: `trunks-del-futuro.png`
+- Trunks niño: `trunks-nino.png`
+- Goten: `goten.png`
+- Gotenks: `gotenks.png`
+- Vegetto: `vegetto.png`
+- Gogeta: `gogeta.png`
+- Dr. Gero: `dr-gero.png`
+- Androide 16: `androide-16.png`
+- Androide 17: `androide-17.png`
+- Androide 18: `androide-18.png`
+- Androide 19: `androide-19.png`
+- Cell: `cell.png`
+- Cell Jr.: `cell-jr.png`
+- Mr. Satán: `mr-satan.png`
+- Videl: `videl.png`
+- Pan: `pan.png`
+- Marron: `marron.png`
+- Bra: `bra.png`
+- Majin Buu: `majin-buu.png`
+- Kid Buu: `kid-buu.png`
+- Babidi: `babidi.png`
+- Bibidi: `bibidi.png`
+- Dabura: `dabura.png`
+- Pui Pui: `pui-pui.png`
+- Yakon: `yakon.png`
+- Spopovich: `spopovich.png`
+- Supremo Kaio-sama: `supremo-kaio-sama.png`
+- Kibito: `kibito.png`
+- Anciano Kaio-shin: `anciano-kaio-shin.png`
+- Uub: `uub.png`
+- Bee: `bee.png`
+- Broly: `broly.png`
+- Paragus: `paragus.png`
+- Cooler: `cooler.png`
+- Turles: `turles.png`
+- Lord Slug: `lord-slug.png`
+- Janemba: `janemba.png`
+- Bojack: `bojack.png`
+- Androide 13: `androide-13.png`
+- Tapion: `tapion.png`
+- Paikuhan: `paikuhan.png`
+- Bills: `bills.png`
+- Whis: `whis.png`
+- Champa: `champa.png`
+- Vados: `vados.png`
+- Zen-Oh: `zen-oh.png`
+- Gran Sacerdote: `gran-sacerdote.png`
+- Zamasu: `zamasu.png`
+- Goku Black: `goku-black.png`
+- Gowasu: `gowasu.png`
+- Hit: `hit.png`
+- Frost: `frost.png`
+- Cabba: `cabba.png`
+- Caulifla: `caulifla.png`
+- Kale: `kale.png`
+- Kefla: `kefla.png`
+- Botamo: `botamo.png`
+- Magetta: `magetta.png`
+- Monaka: `monaka.png`
+- Jiren: `jiren.png`
+- Toppo: `toppo.png`
+- Dyspo: `dyspo.png`
+- Belmod: `belmod.png`
+- Quitela: `quitela.png`
+- Ribrianne: `ribrianne.png`
+- Anilaza: `anilaza.png`
+- Super Shen Long: `super-shen-long.png`
+- Sorbet: `sorbet.png`
+- Cheelai: `cheelai.png`
+- Lemo: `lemo.png`
+- Gamma 1: `gamma-1.png`
+- Gamma 2: `gamma-2.png`
+- Dr. Hedo: `dr-hedo.png`
+- Magenta: `magenta.png`
+- Cell Max: `cell-max.png`
+- Moro: `moro.png`
+- Merus: `merus.png`
+- Granola: `granola.png`
+- Gas: `gas.png`
+- Goku niño (GT): `goku-nino-gt.png`
+- Giru: `giru.png`
+- Baby: `baby.png`
+- Dr. Myuu: `dr-myuu.png`
+- General Rilldo: `general-rilldo.png`
+- Super Androide 17: `super-androide-17.png`
+- Omega Shenron: `omega-shenron.png`
+- Nuova Shenron: `nuova-shenron.png`
+- Eis Shenron: `eis-shenron.png`
+- Haze Shenron: `haze-shenron.png`
+- Rage Shenron: `rage-shenron.png`
+- Oceanus Shenron: `oceanus-shenron.png`
+- Naturon Shenron: `naturon-shenron.png`
+- Shenron de estrellas negras: `shenron-de-estrellas-negras.png`
+- Ledgic: `ledgic.png`
+- Don Kee: `don-kee.png`
+- Zunama: `zunama.png`
+- Luud: `luud.png`
+- Dolltaki: `dolltaki.png`
+- Goku Jr.: `goku-jr.png`
+- Vegeta Jr.: `vegeta-jr.png`

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Adivina el personaje Dragon Ball</title>
+<meta name="claude:search" content="Juego de fiesta en español para adivinar personajes de Dragon Ball, Dragon Ball Z, Super y GT. Cada participante recibe un personaje secreto y los demás hacen preguntas de sí o no. Se juega con código de sala o pasando un solo dispositivo, con rondas, tiempo, pistas y marcador. Paisaje naranja y azul. Parecido a ¿Quién soy? o 20 preguntas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{--sky:#ff9a2e;--ink:#1b1a4b;--blue:#2338b8;--paper:#fff6df;--red:#d92b1c;--sun:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;color-scheme:light;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.big{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:46px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);padding:8px 16px;font-weight:800;cursor:pointer}
+button:hover{background:#fff}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.go{background:var(--red);color:#fff;font:400 22px "Lilita One",Impact,sans-serif;min-height:56px}
+.go:hover{background:#b91f12}
+[aria-pressed=true],[aria-pressed=true]:hover{background:var(--blue);color:#fff}
+input{border:3px solid var(--ink);border-radius:12px;min-height:46px;padding:6px 12px;background:#fff;width:100%;font-weight:800}
+main{max-width:1160px;margin:auto;padding:0 16px 48px;position:relative}
+.box{background:var(--paper);border:4px solid var(--ink);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sm{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#hero{position:relative;height:clamp(210px,34vw,350px);overflow:hidden}
+#hero svg{position:absolute;inset:0;width:100%;height:100%}
+#hero div{position:relative;text-align:center;padding:clamp(20px,4vw,44px) 16px 0}
+#hero h1{font-size:clamp(34px,6vw,60px);color:var(--ink)}
+#hero p{font-weight:800;font-size:clamp(16px,2vw,20px);margin-top:6px}
+body.play #hero{height:112px}
+body.play #hero p{display:none}
+body.play #hero div{padding-top:18px}
+body.play #hero h1{font-size:clamp(24px,4vw,38px)}
+</style>
+<header id="hero">
+<svg viewBox="0 0 1200 350" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ff9a2e"/><stop offset="1" stop-color="#ffd66b"/></linearGradient><linearGradient id="r" x2="1"><stop stop-color="#e8743b"/><stop offset="1" stop-color="#b9432b"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h1200v350H0z"/><circle cx="600" cy="250" r="150" fill="#ffe684"/><circle cx="600" cy="250" r="108" fill="#fff3bd"/>
+<path fill="#f6b05c" d="M0 260l60-70h90l30 50h110l50-90h80l40 100h280l40-70h90l30 60h90l50-100h90l70 90v120H0z"/>
+<g fill="#fff6df"><path d="M90 120q0-28 32-26 12-32 48-22 34-20 50 14 34-4 34 26 0 16-20 16H108q-18 0-18-8z"/><path d="M930 90q0-22 26-20 12-28 44-16 30-14 42 14 30-2 30 20 0 14-18 14H946q-16 0-16-12z"/></g>
+<path fill="url(#r)" d="M40 350l24-150q4-20 30-20h90q24 0 28 22l22 148zM250 350l12-80q4-14 20-14h50q16 0 20 16l12 78zM930 350l20-170q4-22 30-22h110q26 0 30 24l24 168z"/>
+<path fill="#8f2f24" d="M170 180h14q24 0 28 22l22 148h-54zM1066 158h24q26 0 30 24l24 168h-60z"/>
+<path fill="#7a271f" opacity=".5" d="M62 230h112v10H60zM946 214h124v12H944zM940 270h136v10H938z"/>
+<path fill="#2338b8" d="M0 330q150-40 320-14t330 0 300-6 250 6v34H0z"/>
+</svg>
+<div><h1>Adivina el personaje</h1><p>Dragon Ball, Dragon Ball Z, Dragon Ball Super y Dragon Ball GT</p></div>
+</header>
+<main>
+<style>
+#setup{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:-20px;position:relative}
+#setup h2{font-size:28px;margin-bottom:14px}
+#setup h3{font-size:19px;margin:20px 0 8px}
+#names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#side{display:grid;gap:20px}
+#jcode{text-transform:uppercase;font-size:22px;letter-spacing:.1em}
+.box>.go{width:100%;margin-top:22px}
+#msg{color:var(--red);font-weight:800;min-height:24px;margin-top:8px}
+ol{margin:0;padding-left:22px}li{margin-bottom:6px}
+@media(max-width:760px){#setup{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="setup">
+<div class="box">
+<h2>Nueva partida</h2>
+<div class="row" id="mode"></div>
+<p class="sm" id="modeText" style="margin-top:8px"></p>
+<h3>Participantes</h3>
+<div id="names"></div>
+<div class="row" style="margin-top:10px"><button id="less">Quitar</button><button id="more">Agregar</button></div>
+<h3>Series donde debutan los personajes</h3><div class="row" id="series"></div>
+<h3>Dificultad</h3><div class="row" id="level"></div>
+<h3>Rondas</h3><div class="row" id="rounds"></div>
+<h3>Tiempo por turno</h3><div class="row" id="time"></div>
+<button class="go" id="start">Repartir personajes</button>
+</div>
+<div id="side">
+<div class="box"><h2>Unirme a una sala</h2>
+<label for="jcode">Código</label><input id="jcode" maxlength="7" autocomplete="off" placeholder="KAME6F1">
+<div id="jnums" class="row" style="margin-top:12px"></div><p id="msg" role="status"></p></div>
+<div class="box"><h2>Cómo se juega</h2><ol><li>Cada quien ve su personaje en secreto.</li><li>En tu turno, los demás te preguntan y tú solo contestas sí o no.</li><li>Quien adivine gana 3 puntos con hasta 5 preguntas, 2 con hasta 10 y 1 después.</li><li>Una pista cuenta como 3 preguntas.</li><li>Si nadie adivina, el punto es del dueño del personaje.</li></ol></div>
+<div class="box"><h2>Imágenes</h2><p class="sm">Carga tus imágenes con el nombre del personaje (goku.png, majin-buu.png). En GitHub, ponlas en una carpeta llamada imagenes y salen solas a todos.</p>
+<input id="files" type="file" accept="image/*" multiple aria-label="Cargar imágenes" style="margin:10px 0;padding:8px"><button id="copyNames">Copiar lista de nombres</button><p class="sm" id="imgMsg" role="status"></p></div>
+</div>
+</section>
+
+<style>
+#game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+#game.solo{grid-template-columns:minmax(0,520px);justify-content:center}
+#bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#code{font-size:26px;background:var(--ink);color:var(--sun);padding:8px 16px;border-radius:12px;letter-spacing:.08em}
+#card{text-align:center;display:grid;gap:14px;justify-items:center}
+#card h2{font-size:26px}
+.pic{width:min(100%,300px);aspect-ratio:1;border-radius:18px;border:4px solid var(--ink);background:radial-gradient(circle,#fff 0 18%,#ffe684 19% 34%,#ff9a2e 35% 54%,#2338b8 55%);display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;background:#ffe9b0}
+.pic span{font:400 84px "Lilita One",Impact,sans-serif;color:var(--ink)}
+.pic.back{background:repeating-conic-gradient(from 0deg,#2338b8 0 15deg,#1b2b93 0 30deg)}
+.pic.back span{color:var(--sun);font-size:130px}
+.name{font-size:clamp(30px,4vw,42px);overflow-wrap:anywhere}
+dl{margin:0;width:100%;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+dt{font-weight:800;color:var(--blue)}dd{margin:0}
+#board{display:grid;gap:18px}
+#who{font-size:clamp(28px,4vw,40px)}
+#nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+#nums>div{background:var(--sun);border:3px solid var(--ink);border-radius:14px;padding:10px;text-align:center}
+#nums .big{font-size:40px;display:block}
+#nums .out{background:var(--red);color:#fff}
+#hints{font-weight:800;color:var(--blue)}
+#score{display:grid;gap:6px}
+#score>div{display:grid;grid-template-columns:minmax(0,1fr) 46px 44px 46px;gap:6px;align-items:center;padding:4px 4px 4px 12px;border-radius:12px;font-weight:800}
+#score>div.on{background:var(--sun)}
+#score button{padding:0}#score .big{text-align:center;font-size:26px}
+dialog{border:5px solid var(--ink);border-radius:24px;background:var(--paper);color:var(--ink);width:min(94vw,560px);padding:26px;text-align:center}
+dialog::backdrop{background:#1b1a4bd9}
+dialog .in{display:grid;gap:14px;justify-items:center}
+.podium{width:100%;display:grid;gap:8px}
+.podium div{display:flex;justify-content:space-between;background:var(--sun);border-radius:12px;padding:8px 16px;font-weight:800;font-size:19px}
+.podium div:first-child{background:var(--red);color:#fff;font-size:26px}
+@media(max-width:760px){#game{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="game" hidden>
+<div id="bar" class="box"></div>
+<div id="card" class="box"></div>
+<div id="board" class="box">
+<h2 id="who"></h2><p id="whoSub"></p>
+<div id="nums"><div><span class="big" id="q">0</span>preguntas</div><div><span class="big" id="pts">3</span>puntos en juego</div><div id="clock"><span class="big" id="sec">0:00</span>tiempo</div></div>
+<div class="row"><button id="ask">+1 pregunta</button><button id="unask">−1</button><button id="hint">Dar pista</button><button id="tick">Iniciar tiempo</button></div>
+<p id="hints" role="status"></p>
+<div><h3 style="font-size:19px;margin-bottom:8px">¿Quién adivinó?</h3><div class="row" id="winners"></div></div>
+<div><h3 style="font-size:19px;margin-bottom:8px">Marcador</h3><div id="score"></div></div>
+</div>
+</section>
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+</main>
+<script>
+{
+// Nombre | debut (B, Z, S, G) | raza | bando | dato para contestar | dificultad 1-3
+const DATA=`Goku|B|Saiyajin|Héroe|Usa Kamehameha y Genkidama; su nombre saiyajin es Kakaroto|1
+Bulma|B|Humana|Héroe|Científica que inventó el radar del dragón|1
+Maestro Roshi|B|Humano|Héroe|Creó el Kamehameha y vive en una isla|1
+Krilin|B|Humano|Héroe|Mejor amigo de Goku; su técnica es el Kienzan|1
+Yamcha|B|Humano|Héroe|Empezó como bandido del desierto|1
+Ten Shin Han|B|Humano de tres ojos|Rival, luego héroe|Su técnica es el Kikoho|1
+Chaoz|B|Humano|Rival, luego héroe|Usa telequinesis; amigo de Ten Shin Han|2
+Oolong|B|Animal (cerdo)|Héroe|Cambia de forma por cinco minutos|1
+Puar|B|Animal|Héroe|Cambia de forma; compañero de Yamcha|2
+Lunch|B|Humana|Neutral|Cambia de personalidad al estornudar|2
+Milk|B|Humana|Héroe|Esposa de Goku e hija de Ox Satán|1
+Ox Satán|B|Humano|Héroe|Alumno de Roshi y papá de Milk|2
+Abuelo Gohan|B|Humano|Héroe|Adoptó a Goku cuando era bebé|2
+Uranai Baba|B|Humana|Neutral|Adivina; hermana del Maestro Roshi|2
+Umigame|B|Animal (tortuga)|Héroe|Vive con el Maestro Roshi|2
+Maestro Karin|B|Animal (gato)|Héroe|Vive en una torre y da semillas del ermitaño|2
+Yajirobe|B|Humano|Héroe|Usa katana y le cortó la cola a Vegeta|2
+Kami-sama|B|Namekiano|Héroe|Creó las esferas del dragón de la Tierra|2
+Mr. Popo|B|Desconocida|Héroe|Asistente en el Templo Sagrado|1
+Piccolo|B|Namekiano|Villano, luego héroe|Maestro de Gohan; usa el Makankosappo|1
+Piccolo Daimaku|B|Namekiano|Villano|Rey demonio encerrado con el Mafuba|2
+Tambourine|B|Demonio namekiano|Villano|Hijo de Piccolo Daimaku; mató a Krilin|3
+Pilaf|B|Desconocida|Villano cómico|Quería las esferas para dominar el mundo|2
+Shu|B|Animal (perro)|Villano cómico|Ninja al servicio de Pilaf|2
+Mai|B|Humana|Villana cómica|Trabaja para Pilaf; volvió a ser niña|2
+Tao Pai Pai|B|Humano|Villano|Asesino a sueldo; viaja sobre una columna|2
+Maestro Tsuru|B|Humano|Villano|Rival de Roshi; maestro de Ten Shin Han|2
+Comandante Red|B|Humano|Villano|Líder de la Patrulla Roja; quería ser más alto|3
+General Blue|B|Humano|Villano|Oficial de la Patrulla Roja; paraliza con la mirada|2
+Androide 8|B|Androide|Héroe|No le gusta pelear; estaba en la Torre Músculo|2
+Arale|B|Robot|Héroe|Niña con lentes que viene de la Villa Pingüino|2
+Upa|B|Humano|Héroe|Niño que vive al pie de la Torre de Karin|3
+Bora|B|Humano|Héroe|Guardián de la Torre de Karin y papá de Upa|3
+Nam|B|Humano|Héroe|Peleó en el torneo para llevar agua a su aldea|3
+Jackie Chun|B|Humano|Héroe|Identidad secreta del Maestro Roshi en el torneo|2
+Shen Long|B|Dragón|Neutral|Concede deseos al reunir las siete esferas|1
+Gohan|Z|Mitad saiyajin, mitad humano|Héroe|Hijo mayor de Goku; venció a Cell|1
+Vegeta|Z|Saiyajin|Villano, luego héroe|Príncipe; usa Final Flash y Big Bang|1
+Raditz|Z|Saiyajin|Villano|Hermano mayor de Goku|1
+Nappa|Z|Saiyajin|Villano|Calvo y enorme; llegó a la Tierra con Vegeta|1
+Bardock|Z|Saiyajin|Neutral|Papá de Goku|1
+Rey Vegeta|Z|Saiyajin|Villano|Gobernó a los saiyajin; papá de Vegeta|2
+Saibaman|Z|Criatura de semilla|Villano|Uno explotó y mató a Yamcha|2
+Kaio-sama del Norte|Z|Kaio|Héroe|Enseñó el Kaio-ken y cuenta chistes malos|1
+Bubbles|Z|Animal (mono)|Héroe|Mascota de Kaio-sama|2
+Gregory|Z|Grillo|Héroe|Goku debía golpearlo con un martillo|3
+Enma Daio|Z|Ogro|Neutral|Juzga a los muertos en el otro mundo|2
+Freezer|Z|Raza de Freezer|Villano|Destruyó el planeta Vegeta|1
+Rey Cold|Z|Raza de Freezer|Villano|Papá de Freezer; murió ante Trunks|2
+Zarbon|Z|Extraterrestre|Villano|Se transforma en una bestia fea|1
+Dodoria|Z|Extraterrestre|Villano|Rosado y con picos; mano derecha de Freezer|1
+Cui|Z|Extraterrestre|Villano|Rival de Vegeta en el ejército de Freezer|3
+Capitán Ginyu|Z|Extraterrestre|Villano|Cambia de cuerpo; acabó como rana|1
+Recoome|Z|Extraterrestre|Villano|El grandote pelirrojo de las Fuerzas Especiales|2
+Burter|Z|Extraterrestre|Villano|Azul; presumía ser el más rápido del universo|2
+Jeice|Z|Extraterrestre|Villano|Piel roja y cabello blanco; Crusher Ball|2
+Guldo|Z|Extraterrestre|Villano|Chaparro de cuatro ojos que detiene el tiempo|2
+Dende|Z|Namekiano|Héroe|Cura heridas; se volvió Kami-sama de la Tierra|1
+Nail|Z|Namekiano|Héroe|Guerrero que se fusionó con Piccolo|2
+Gran Patriarca|Z|Namekiano|Héroe|Despertó el poder oculto de Krilin y Gohan|2
+Porunga|Z|Dragón|Neutral|Dragón de Namekusei; concede tres deseos|2
+Trunks del Futuro|Z|Mitad saiyajin, mitad humano|Héroe|Viajó en el tiempo y usa espada|1
+Trunks niño|Z|Mitad saiyajin, mitad humano|Héroe|Hijo de Vegeta y Bulma; amigo de Goten|2
+Goten|Z|Mitad saiyajin, mitad humano|Héroe|Hijo menor de Goku|1
+Gotenks|Z|Fusión|Héroe|Usa fantasmas kamikaze|1
+Vegetto|Z|Fusión|Héroe|Fusión con los pendientes Pothala|1
+Gogeta|Z|Fusión|Héroe|Fusión con la danza; debutó en película|1
+Dr. Gero|Z|Humano convertido en androide|Villano|Creó a los androides y a Cell; es el número 20|2
+Androide 16|Z|Androide|Héroe|Enorme, pelirrojo y ama a los animales|1
+Androide 17|Z|Humano modificado|Villano, luego héroe|Ganó el Torneo del Poder|1
+Androide 18|Z|Humana modificada|Villana, luego héroe|Esposa de Krilin|1
+Androide 19|Z|Androide|Villano|Gordo y pálido; absorbe energía con las manos|2
+Cell|Z|Bioandroide|Villano|Absorbió a dos androides y organizó un torneo|1
+Cell Jr.|Z|Bioandroide|Villano|Pequeños azules; nacieron de Cell|2
+Mr. Satán|Z|Humano|Héroe|Campeón que se llevó el crédito por vencer a Cell|1
+Videl|Z|Humana|Héroe|Esposa de Gohan; aprendió a volar con él|1
+Pan|Z|Tres cuartos humana, un cuarto saiyajin|Héroe|Hija de Gohan y nieta de Goku|2
+Marron|Z|Humana|Héroe|Hija de Krilin|2
+Bra|Z|Mitad saiyajin, mitad humana|Héroe|Hija menor de Vegeta y Bulma|3
+Majin Buu|Z|Majin|Villano, luego héroe|Gordo y rosado; convierte gente en dulces|1
+Kid Buu|Z|Majin|Villano|Forma original; destruyó la Tierra|1
+Babidi|Z|Mago|Villano|Controla mentes y marca con una M|1
+Bibidi|Z|Mago|Villano|Papá de Babidi, ligado al origen de Buu|3
+Dabura|Z|Demonio|Villano|Rey demonio; su saliva convierte en piedra|2
+Pui Pui|Z|Extraterrestre|Villano|Primer rival en la nave de Babidi|3
+Yakon|Z|Extraterrestre|Villano|Monstruo que se alimenta de luz|3
+Spopovich|Z|Humano|Villano|Peleó brutalmente contra Videl|2
+Supremo Kaio-sama|Z|Shin-jin|Héroe|Se llama Shin; protege el Universo 7|1
+Kibito|Z|Shin-jin|Héroe|Asistente del Supremo Kaio-sama|2
+Anciano Kaio-shin|Z|Shin-jin|Héroe|Salió de la Espada Z y liberó el poder de Gohan|2
+Uub|Z|Humano|Héroe|Reencarnación de Kid Buu|2
+Bee|Z|Animal (perro)|Héroe|Mascota que hizo amistad con Majin Buu|2
+Broly|Z|Saiyajin|Villano o antihéroe según la versión|Debutó en película Z y volvió en Super; hijo de Paragus|1
+Paragus|Z|Saiyajin|Villano|Papá de Broly|3
+Cooler|Z|Raza de Freezer|Villano|Hermano de Freezer; sale en películas|2
+Turles|Z|Saiyajin|Villano|Idéntico a Goku; plantó el Árbol del Poder|2
+Lord Slug|Z|Namekiano|Villano|Namekiano malvado de una película|3
+Janemba|Z|Demonio|Villano|Villano de película que alteró el otro mundo|2
+Bojack|Z|Extraterrestre|Villano|Pirata espacial de una película|2
+Androide 13|Z|Androide|Villano|Androide con gorra; sale en una película|3
+Tapion|Z|Extraterrestre|Héroe|Toca la ocarina y le dio su espada a Trunks|3
+Paikuhan|Z|Extraterrestre|Héroe|Rival de Goku en el torneo del otro mundo|3
+Bills|S|Dios de la destrucción|Neutral|Dios del Universo 7; ama comer y dormir|1
+Whis|S|Ángel|Neutral|Asistente de Bills; entrena a Goku y Vegeta|1
+Champa|S|Dios de la destrucción|Neutral|Dios del Universo 6; hermano gemelo de Bills|1
+Vados|S|Ángel|Neutral|Asistente de Champa; hermana de Whis|2
+Zen-Oh|S|Deidad suprema|Neutral|Rey de Todo; puede borrar universos|1
+Gran Sacerdote|S|Ángel|Neutral|Papá de los ángeles; organizó el Torneo del Poder|2
+Zamasu|S|Shin-jin|Villano|Aprendiz de Kaio-shin que odia a los mortales|1
+Goku Black|S|Shin-jin en cuerpo saiyajin|Villano|Usa el Super Saiyajin Rosé|1
+Gowasu|S|Shin-jin|Héroe|Supremo Kaio-sama del Universo 10|3
+Hit|S|Extraterrestre|Neutral|Asesino del Universo 6 que salta en el tiempo|1
+Frost|S|Raza de Freezer|Villano|Del Universo 6; usó una aguja con veneno|2
+Cabba|S|Saiyajin|Héroe|Saiyajin del Universo 6; alumno de Vegeta|2
+Caulifla|S|Saiyajin|Neutral|Saiyajin del Universo 6 y líder de una banda|2
+Kale|S|Saiyajin|Neutral|Tímida, pero pierde el control al transformarse|2
+Kefla|S|Fusión|Neutral|Fusión Pothala de dos saiyajin del Universo 6|2
+Botamo|S|Extraterrestre|Neutral|Parece un oso; peleador del Universo 6|3
+Magetta|S|Hombre de metal|Neutral|Muy pesado y sensible a los insultos|3
+Monaka|S|Extraterrestre|Neutral|Repartidor débil que creían muy poderoso|2
+Jiren|S|Extraterrestre|Neutral|El guerrero más fuerte del Universo 11|1
+Toppo|S|Extraterrestre|Neutral|Líder de las Tropas del Orgullo; candidato a dios|2
+Dyspo|S|Extraterrestre|Neutral|Velocista del Universo 11 con orejas largas|2
+Belmod|S|Dios de la destrucción|Neutral|Parece payaso; dios del Universo 11|3
+Quitela|S|Dios de la destrucción|Neutral|Parece ratón; dios del Universo 4|3
+Ribrianne|S|Extraterrestre|Neutral|Guerrera del amor del Universo 2|2
+Anilaza|S|Fusión|Neutral|Gigante del Universo 3 en el Torneo del Poder|3
+Super Shen Long|S|Dragón|Neutral|Dragón gigante de las Super Esferas|2
+Sorbet|S|Extraterrestre|Villano|Revivió a Freezer con las esferas|3
+Cheelai|S|Extraterrestre|Héroe|De piel verde; amiga de Broly|2
+Lemo|S|Extraterrestre|Héroe|Exsoldado de Freezer; amigo de Broly|3
+Gamma 1|S|Androide|Rival, luego héroe|Androide superhéroe de capa roja|2
+Gamma 2|S|Androide|Rival, luego héroe|Androide superhéroe de capa azul|2
+Dr. Hedo|S|Humano|Rival, luego héroe|Nieto del Dr. Gero; le encantan las galletas|2
+Magenta|S|Humano|Villano|Líder de la nueva Patrulla Roja|3
+Cell Max|S|Bioandroide|Villano|Gigante; lo venció Gohan|2
+Moro|S|Extraterrestre|Villano|Hechicero con cuernos de cabra; sale en el manga|2
+Merus|S|Ángel|Héroe|Patrullero galáctico; sale en el manga|2
+Granola|S|Cerealiano|Rival, luego aliado|Francotirador; sale en el manga|2
+Gas|S|Heeter|Villano|Menor de su familia; sale en el manga|3
+Goku niño (GT)|G|Saiyajin|Héroe|Las esferas de estrellas negras lo volvieron niño|1
+Giru|G|Robot|Héroe|Robot pequeño que se tragó el radar del dragón|1
+Baby|G|Parásito tsufuru|Villano|Poseyó a Vegeta para vengarse de los saiyajin|1
+Dr. Myuu|G|Máquina mutante|Villano|Científico ligado a la creación de Baby|2
+General Rilldo|G|Máquina mutante|Villano|Defiende el planeta M-2 y controla el metal|2
+Super Androide 17|G|Androide|Villano|Fusión de dos androides 17|1
+Omega Shenron|G|Dragón maligno|Villano|Absorbió las siete esferas; también es Syn Shenron|1
+Nuova Shenron|G|Dragón maligno|Villano|Dragón de fuego con honor, de cuatro estrellas|2
+Eis Shenron|G|Dragón maligno|Villano|Dragón de hielo, de tres estrellas|2
+Haze Shenron|G|Dragón maligno|Villano|Contamina el ambiente; de dos estrellas|3
+Rage Shenron|G|Dragón maligno|Villano|Usa electricidad y es pequeño; de cinco estrellas|3
+Oceanus Shenron|G|Dragón maligno|Villana|Controla el viento; de seis estrellas|3
+Naturon Shenron|G|Dragón maligno|Villano|Provoca terremotos y absorbe seres; de siete estrellas|3
+Shenron de estrellas negras|G|Dragón|Neutral|Dragón rojo; su deseo hace explotar el planeta|2
+Ledgic|G|Extraterrestre|Rival|Espadachín contratado por Don Kee|3
+Don Kee|G|Extraterrestre|Villano, luego aliado|Dueño avaro del planeta Imecka|3
+Zunama|G|Extraterrestre|Villano|Bigotón que fingía provocar terremotos|3
+Luud|G|Máquina mutante|Villano|Ídolo gigante que convierte personas en muñecos|3
+Dolltaki|G|Extraterrestre|Villano|Coleccionista de muñecas del culto a Luud|3
+Goku Jr.|G|Descendiente de saiyajin|Héroe|Tataranieto de Goku; niño tímido|2
+Vegeta Jr.|G|Descendiente de saiyajin|Héroe|Rival de Goku Jr. en el torneo del futuro|2`.split('\n').map(l=>{const [n,s,r,b,d,l2]=l.split('|');return{n,s,r,b,d,l:+l2}});
+const SER={B:'Dragon Ball',Z:'Dragon Ball Z',S:'Dragon Ball Super',G:'Dragon Ball GT'},KEYS=['B','Z','S','G'],LV=['Fácil','Normal','Difícil'],ABC='ABCDEFGHJKLMNPQRSTUVWXYZ',KEY='adivina-db-v2';
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const imgs={};
+let C={mode:'net',names:['Jugador 1','Jugador 2','Jugador 3','Jugador 4'],mask:15,level:2,rounds:2,time:120};
+let G=null,show=false,timer=null;
+
+function parse(c){c=c.toUpperCase().trim();const m=/^([A-Z]{4})([2-9A])([1-9A-F])([1-3])$/.exec(c);return m&&{code:c,n:m[2]=='A'?10:+m[2],mask:parseInt(m[3],16),level:+m[4]}}
+function deck(code){ // misma sala = mismo reparto en todos los dispositivos
+  const p=parse(code);let l=p.level,d;
+  do d=DATA.filter(c=>p.mask>>KEYS.indexOf(c.s)&1&&c.l<=l);while(d.length<p.n*2&&++l<4);
+  let h=2166136261;for(const ch of code)h=Math.imul(h^ch.charCodeAt(),16777619);
+  const rnd=()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  for(let i=d.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+  return d}
+const charOf=(p,r=G.round)=>{const d=deck(G.code);return d[(r*G.n+p)%d.length]};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({C,G}))}catch{}}
+
+function pic(c){return `<div class="pic" data-s="${slug(c.n)}"><span>${esc(c.n.replace(/^(Dr\.|Mr\.) /,'')[0])}</span></div>`}
+function loadPics(){document.querySelectorAll('.pic[data-s]').forEach(el=>{
+  const s=el.dataset.s,list=imgs[s]?[imgs[s]]:['png','jpg','webp'].map(x=>`imagenes/${s}.${x}`),im=new Image();
+  im.alt='';im.onload=()=>el.replaceChildren(im);im.onerror=()=>{if(list.length)im.src=list.shift()};im.src=list.shift()})}
+const sheet=c=>`<dl><dt>Debut</dt><dd>${SER[c.s]}</dd><dt>Raza</dt><dd>${esc(c.r)}</dd><dt>Bando</dt><dd>${esc(c.b)}</dd><dt>Dato</dt><dd>${esc(c.d)}</dd></dl>`;
+
+function opts(id,list,on,pick){$(id).innerHTML=list.map(([v,t])=>`<button data-v="${v}" aria-pressed="${on(v)}">${t}</button>`).join('');
+  $(id).onclick=e=>{const b=e.target.closest('button');if(b){pick(b.dataset.v);save();drawSetup()}}}
+function drawSetup(){
+  opts('mode',[['net','Cada quien en su dispositivo'],['one','Un solo dispositivo']],v=>v==C.mode,v=>C.mode=v);
+  $('modeText').textContent=C.mode=='net'?'Creas una sala y los demás entran con el código. Tú eres el jugador 1 y llevas el marcador.':'Se pasan el celular o la compu para ver su personaje en secreto.';
+  $('names').innerHTML=C.names.map((n,i)=>`<input id="n${i}" data-i="${i}" maxlength="16" value="${esc(n)}" aria-label="Nombre del jugador ${i+1}">`).join('');
+  $('less').disabled=C.names.length<3;$('more').disabled=C.names.length>9;
+  opts('series',KEYS.map((k,i)=>[i,SER[k]]),v=>!!(C.mask>>v&1),v=>{const m=C.mask^1<<v;if(m)C.mask=m});
+  opts('level',LV.map((t,i)=>[i+1,t]),v=>v==C.level,v=>C.level=+v);
+  opts('rounds',[1,2,3,5].map(x=>[x,x]),v=>v==C.rounds,v=>C.rounds=+v);
+  opts('time',[[0,'Sin límite'],[60,'1 min'],[120,'2 min'],[180,'3 min']],v=>v==C.time,v=>C.time=+v)}
+$('names').oninput=e=>{C.names[e.target.dataset.i]=e.target.value;save()};
+$('less').onclick=()=>{C.names.pop();save();drawSetup()};
+$('more').onclick=()=>{C.names.push('Jugador '+(C.names.length+1));save();drawSetup()};
+
+function begin(g){G={round:0,turn:0,q:0,hints:0,left:C.time,...g};show=false;save();draw()}
+$('start').onclick=()=>{
+  const n=C.names.length,code=Array.from({length:4},()=>ABC[Math.floor(Math.random()*ABC.length)]).join('')+(n==10?'A':n)+C.mask.toString(16).toUpperCase()+C.level;
+  const names=C.names.map((x,i)=>x.trim()||'Jugador '+(i+1));
+  begin({code,n,names,me:0,host:true,one:C.mode=='one',rounds:C.rounds,time:C.time,score:names.map(()=>0)})};
+function drawJoin(){const v=$('jcode').value,p=parse(v);
+  $('jnums').innerHTML=p?`<p style="width:100%">¿Qué número de jugador eres?</p>`+Array.from({length:p.n-1},(_,i)=>`<button data-p="${i+1}">${i+2}</button>`).join(''):'';
+  $('msg').textContent=v.trim().length>=7&&!p?'Ese código no es válido. Revísalo con quien creó la sala.':''}
+$('jcode').oninput=drawJoin;
+$('jnums').onclick=e=>{const b=e.target.closest('button');if(b){const p=parse($('jcode').value);begin({code:p.code,n:p.n,me:+b.dataset.p,host:false})}};
+
+function draw(){
+  document.body.classList.toggle('play',!!G);$('setup').hidden=!!G;$('game').hidden=!G;
+  if(!G){stop();drawSetup();return}
+  const solo=!G.host;$('game').classList.toggle('solo',solo);$('board').hidden=solo;
+  const link=top===self&&location.protocol.startsWith('http');
+  $('bar').innerHTML=`<h2>Ronda ${G.round+1}${G.host?' de '+G.rounds:''}</h2>`+(G.one?'':`<div class="row"><span>Sala</span><span class="big" id="code">${G.code}</span>${G.host?`<button id="cc">Copiar código</button>${link?'<button id="cl">Copiar enlace</button>':''}`:''}</div>`)+`<button id="exit">Salir</button>`;
+  $('exit').onclick=()=>ask('¿Salir de la partida?','Se borra el marcador de este dispositivo.','Salir',()=>{G=null;save();draw();scrollTo(0,0)});
+  if($('cc'))$('cc').onclick=e=>copy(G.code,e.target);
+  if($('cl'))$('cl').onclick=e=>copy(location.href.split('#')[0]+'#'+G.code,e.target);
+  drawCard();if(G.host)drawBoard()}
+function drawCard(){
+  const p=G.one?G.turn:G.me,c=charOf(p),t=G.one?esc(G.names[p]):G.host?'Tu personaje':'Jugador '+(p+1)+', tu personaje';
+  $('card').innerHTML=`<h2>${t}</h2>`+(show?pic(c)+`<p class="big name">${esc(c.n)}</p>${sheet(c)}<button id="flip">Ocultar</button>`:
+   `<div class="pic back"><span>?</span></div><p>${G.one?'Los demás, volteen para otro lado.':'Que nadie más vea tu pantalla. Si haces stream, tápala antes.'}</p><button id="flip" class="go">Ver mi personaje</button>`)+
+   (G.host?'':`<div class="row" style="justify-content:center"><button id="prev" ${G.round?'':'disabled'}>Ronda anterior</button><button id="next">Siguiente ronda</button></div><p class="sm">Cambia de ronda cuando lo diga quien creó la sala.</p>`);
+  $('flip').onclick=()=>{show=!show;drawCard()};
+  if($('next')){const mv=d=>()=>{G.round+=d;show=false;save();draw()};$('next').onclick=mv(1);$('prev').onclick=mv(-1)}
+  loadPics()}
+const worth=()=>G.q<=5?3:G.q<=10?2:1;
+function drawBoard(){
+  const o=G.turn,c=charOf(o),H=['Debutó en '+SER[c.s],'Raza: '+c.r,'Bando: '+c.b];
+  $('who').textContent='Turno de '+G.names[o];
+  $('whoSub').textContent=G.names[o]+' contesta sí o no. Los demás adivinan su personaje.';
+  $('q').textContent=G.q;$('pts').textContent=worth();
+  $('hint').disabled=G.hints>2;$('unask').disabled=!G.q;
+  $('hints').textContent=H.slice(0,G.hints).join('. ');
+  $('winners').innerHTML=G.names.map((n,i)=>i==o?'':`<button data-w="${i}">${esc(n)}</button>`).join('')+'<button data-w="-1">Nadie</button>';
+  $('score').innerHTML=G.names.map((n,i)=>`<div class="${i==o?'on':''}"><span>${esc(n)}</span><button data-i="${i}" data-d="-1" aria-label="Quitar punto a ${esc(n)}">−</button><span class="big">${G.score[i]}</span><button data-i="${i}" data-d="1" aria-label="Dar punto a ${esc(n)}">+</button></div>`).join('');
+  drawTime()}
+function drawTime(){$('clock').hidden=$('tick').hidden=!G.time;$('sec').textContent=Math.floor(G.left/60)+':'+String(G.left%60).padStart(2,'0');
+  $('clock').className=G.time&&!G.left?'out':'';$('tick').textContent=timer?'Pausar':G.left?'Iniciar tiempo':'Reiniciar tiempo'}
+function stop(){clearInterval(timer);timer=null}
+$('tick').onclick=()=>{if(timer)stop();else{if(!G.left)G.left=G.time;const end=Date.now()+G.left*1000;
+  timer=setInterval(()=>{G.left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!G.left)stop();save();drawTime()},250)}drawTime()};
+const upd=f=>()=>{f();save();drawBoard()};
+$('ask').onclick=upd(()=>G.q++);$('unask').onclick=upd(()=>G.q--);$('hint').onclick=upd(()=>{G.hints++;G.q+=3});
+$('score').onclick=e=>{const b=e.target.closest('button');if(b){G.score[b.dataset.i]+=+b.dataset.d;save();drawBoard()}};
+$('winners').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=+b.dataset.w,c=charOf(G.turn),pt=w<0?1:worth(),to=w<0?G.turn:w;
+  const last=G.turn==G.n-1,end=last&&G.round==G.rounds-1;
+  stop();drawTime();
+  modal(`<h2>${w<0?'Nadie adivinó':esc(G.names[w])+' adivinó'}</h2>${pic(c)}<p>El personaje de ${esc(G.names[G.turn])} era</p><p class="big name">${esc(c.n)}</p><p>${esc(c.d)}</p><p class="big" style="font-size:24px">+${pt} para ${esc(G.names[to])}</p><div class="row" style="justify-content:center"><button data-a="no">Fue un error</button><button class="go" data-a="ok">${end?'Ver ganador':last?'Siguiente ronda':'Siguiente turno'}</button></div>`,a=>{
+    if(a!='ok')return;
+    G.score[to]+=pt;G.q=G.hints=0;G.left=G.time;show=false;
+    if(end){G.done=true;save();draw();finish();return}
+    G.turn=last?0:G.turn+1;if(last)G.round++;
+    save();draw();
+    if(last&&!G.one)modal(`<h2>Ronda ${G.round+1}</h2><p>Todos tienen personaje nuevo. Pide a los demás que toquen “Siguiente ronda”.</p><button class="go" data-a="ok">Listo</button>`)})};
+function finish(){const r=G.names.map((n,i)=>[n,G.score[i]]).sort((a,b)=>b[1]-a[1]),t=r.filter(x=>x[1]==r[0][1]);
+  modal(`<h2 style="font-size:38px">${t.length>1?'Empate entre '+esc(t.map(x=>x[0]).join(' y ')):'Ganó '+esc(r[0][0])}</h2><div class="podium">${r.map(x=>`<div><span>${esc(x[0])}</span><span>${x[1]}</span></div>`).join('')}</div><button class="go" data-a="ok">Nueva partida</button>`,()=>{G=null;save();draw();scrollTo(0,0)})}
+let onPick=null;
+function modal(h,cb){$('dlgIn').innerHTML=h;onPick=cb;if(!$('dlg').open)$('dlg').showModal();loadPics()}
+function close(a){const f=onPick;onPick=null;$('dlg').close();f&&f(a)}
+$('dlgIn').onclick=e=>{const b=e.target.closest('[data-a]');if(b)close(b.dataset.a)};
+$('dlg').oncancel=e=>{e.preventDefault();if(!G||!G.done)close('no')};
+function ask(t,s,b,f){modal(`<h2>${t}</h2><p>${s}</p><div class="row" style="justify-content:center"><button data-a="no">Cancelar</button><button class="go" data-a="ok">${b}</button></div>`,a=>a=='ok'&&f())}
+async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent=o,1500)}
+$('copyNames').onclick=e=>copy(DATA.map(c=>slug(c.n)+'.png').join('\n'),e.target);
+$('files').onchange=e=>{let k=0;const ok=new Set(DATA.map(c=>slug(c.n)));for(const f of e.target.files){const s=slug(f.name.replace(/\.[^.]+$/,''));if(ok.has(s)){imgs[s]=URL.createObjectURL(f);k++}}
+  $('imgMsg').textContent=`${k} de ${e.target.files.length} imágenes coinciden con un personaje. Se quedan hasta que cierres la página.`};
+
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){C={...C,...s.C};if(s.G&&parse(s.G.code))G=s.G}}catch{}
+function fromHash(){const p=parse(location.hash.slice(1));if(p&&(!G||G.code!=p.code)){G=null;$('jcode').value=p.code;drawJoin();draw();$('jcode').scrollIntoView({block:'center'})}}
+addEventListener('hashchange',fromHash);
+draw();fromHash();if(G&&G.done)finish();
+}
+</script>
+</body>
+</html>
