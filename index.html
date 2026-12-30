@@ -87,7 +87,7 @@ ol{margin:0;padding-left:22px}li{margin-bottom:6px}
 <label for="jcode">Código</label><input id="jcode" maxlength="7" autocomplete="off" placeholder="KAME6F1">
 <div id="jnums" class="row" style="margin-top:12px"></div><p id="msg" role="status"></p></div>
 <div class="box"><h2>Cómo se juega</h2><ol><li>Cada quien ve su personaje en secreto.</li><li>En tu turno, los demás te preguntan y tú solo contestas sí o no.</li><li>Quien adivine gana 3 puntos con hasta 5 preguntas, 2 con hasta 10 y 1 después.</li><li>Una pista cuenta como 3 preguntas.</li><li>Si nadie adivina, el punto es del dueño del personaje.</li></ol></div>
-<div class="box"><h2>Imágenes</h2><p class="sm">Carga tus imágenes con el nombre del personaje (goku.png, majin-buu.png). En GitHub, ponlas en una carpeta llamada imagenes y salen solas a todos.</p>
+<div class="box"><h2>Imágenes</h2><p class="sm">Cada personaje trae un emblema según su raza. Para cambiarlo, carga tu imagen con el nombre del personaje (goku.png, majin-buu.png). En GitHub, pon tus imágenes en una carpeta llamada imagenes y salen solas a todos.</p>
 <input id="files" type="file" accept="image/*" multiple aria-label="Cargar imágenes" style="margin:10px 0;padding:8px"><button id="copyNames">Copiar lista de nombres</button><p class="sm" id="imgMsg" role="status"></p></div>
 </div>
 </section>
@@ -101,6 +101,7 @@ ol{margin:0;padding-left:22px}li{margin-bottom:6px}
 #card h2{font-size:26px}
 .pic{width:min(100%,300px);aspect-ratio:1;border-radius:18px;border:4px solid var(--ink);background:radial-gradient(circle,#fff 0 18%,#ffe684 19% 34%,#ff9a2e 35% 54%,#2338b8 55%);display:grid;place-items:center;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:contain;background:#ffe9b0}
+.pic svg{width:100%;height:100%;display:block}
 .pic span{font:400 84px "Lilita One",Impact,sans-serif;color:var(--ink)}
 .pic.back{background:repeating-conic-gradient(from 0deg,#2338b8 0 15deg,#1b2b93 0 30deg)}
 .pic.back span{color:var(--sun);font-size:130px}
@@ -322,7 +323,24 @@ function deck(code){ // misma sala = mismo reparto en todos los dispositivos
 const charOf=(p,r=G.round)=>{const d=deck(G.code);return d[(r*G.n+p)%d.length]};
 function save(){try{localStorage.setItem(KEY,JSON.stringify({C,G}))}catch{}}
 
-function pic(c){return `<div class="pic" data-s="${slug(c.n)}"><span>${esc(c.n.replace(/^(Dr\.|Mr\.) /,'')[0])}</span></div>`}
+// Emblemas originales por tipo: [patrón de raza, fondo claro, fondo oscuro, dibujo]. Una imagen en imagenes/ los reemplaza.
+const K='stroke="#1b1a4b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const EMB=[
+['fusi','#ff8ad0','#8a2be2',`<g ${K}><circle cx="78" cy="100" r="46" fill="#ffd84a"/><circle cx="122" cy="100" r="46" fill="#4fc3f7"/><path fill="#fff" d="M100 60a46 46 0 0 1 0 80 46 46 0 0 1 0-80z"/><path fill="#ff7a1a" d="M100 78l6 15 16 7-16 7-6 15-6-15-16-7 16-7z"/></g>`],
+['android|robot|máquina|metal|modificad','#a9e4f5','#24788f',`<g ${K}><path fill="#d5dde8" d="M88 34h24l4 18 14 6 16-10 16 17-10 15 6 14 18 4v24l-18 4-6 14 10 15-16 17-16-10-14 6-4 18H88l-4-18-14-6-16 10-16-17 10-15-6-14-18-4V98l18-4 6-14-10-15 16-17 16 10 14-6z" transform="translate(0 -10)"/><path fill="#8fa0b8" stroke="none" d="M112 40l4 12 14 6 16-10 13 17-10 15 6 14 16 4v20l-18 4-6 14 10 15-13 14-16-10-14 6-4 14h-10V40z" opacity=".45"/><circle cx="100" cy="100" r="34" fill="#1b1a4b"/><circle cx="100" cy="100" r="20" fill="#ff4d3d"/></g><circle cx="93" cy="93" r="6" fill="#fff"/>`],
+['namek','#c4f08a','#3f8f3a',`<g ${K}><path fill="#e8c890" d="M30 150q4-22 30-22h92q18 0 18-20 0-14 8-22l10 4q-2 60-46 60z"/><path fill="none" d="M176 88l-8-26M184 90l12-22"/><circle cx="98" cy="92" r="50" fill="#8a4fd0"/><path fill="none" stroke="#fff6df" stroke-width="9" d="M98 92q10-10 14 4 0 18-20 14-20-10-10-30 16-20 40-6 22 20 6 46"/></g>`],
+['dragón','#ffcf5a','#b5271d',`<g ${K}><path fill="#2f9e5b" d="M14 100q40-66 86-66t86 66q-40 66-86 66t-86-66z"/><path fill="#ffe684" d="M36 100q30-42 64-42t64 42q-30 42-64 42t-64-42z"/><path fill="#ff7a1a" stroke="none" d="M64 100a36 36 0 0 0 72 0 36 36 0 0 0-72 0z"/><path fill="#1b1a4b" stroke="none" d="M100 60q16 40 0 80-16-40 0-80z"/><path fill="#1f7443" d="M44 60L40 28l26 16zM84 40l16-28 16 28zM134 44l26-16-4 32z"/></g><circle cx="86" cy="82" r="7" fill="#fff"/>`],
+['freezer','#e3d3ff','#5a49b8',`<g ${K}><path fill="#9fe6ff" d="M100 18l30 42v82l-30 38-30-38V60z"/><path fill="#5bb8e8" d="M100 18l30 42v82l-30 38z"/><path fill="#c9f3ff" d="M46 78l20 26v44l-20 20-20-20v-44zM154 78l20 26v44l-20 20-20-20v-44z"/></g><path fill="#fff" d="M80 66l10-14v72l-10-10z"/>`],
+['ángel|dios|deidad|shin|kaio','#fff0a8','#7a3fc0',`<g ${K}><path fill="#ffd84a" d="M100 8l10 34 28-22-8 34 34-8-20 28 36 10-36 12 20 28-34-8 8 34-28-22-10 34-10-34-28 22 8-34-34 8 20-28-36-12 36-10-20-28 34 8-8-34 28 22z" transform="translate(0 15)"/><circle cx="100" cy="100" r="38" fill="#fff6df"/><ellipse cx="100" cy="100" rx="78" ry="20" fill="none" stroke-width="17"/><ellipse cx="100" cy="100" rx="78" ry="20" fill="none" stroke="#4fc3f7" stroke-width="8"/><path fill="#fff6df" stroke="none" d="M66 92a35 35 0 0 1 68 0q-34-8-68 0z"/></g>`],
+['saiyajin','#ffb347','#c23616',`<g ${K}><path fill="#ffe684" d="M100 10q-6 30 22 48 8-10 6-26 40 36 36 84-4 60-64 64-60-4-64-64-2-34 22-60 2 16 12 22 4-44 30-68z"/><path fill="#ff7a1a" d="M102 74q-4 20 14 32 6-6 6-14 18 20 14 44-6 28-36 30-30-2-34-30-2-18 12-34 4 8 10 10 0-22 14-38z"/></g><path fill="#fff" d="M100 124q14 14 8 28-8 8-16 0-6-12 8-28z"/>`],
+['majin|mago|demonio|ogro','#ffb3d1','#7d1f5c',`<g ${K}><path fill="#b56be0" d="M82 34h36v42l44 74q8 26-20 28H58q-28-2-20-28l44-74z"/><path fill="#ff5fa2" d="M62 112q20-12 38 0t38 0l24 40q6 24-20 26H58q-26-2-20-26z"/><path fill="#fff6df" d="M76 20h48v18H76z"/></g><g fill="#fff"><circle cx="82" cy="140" r="9"/><circle cx="112" cy="156" r="6"/><circle cx="120" cy="132" r="5"/></g>`],
+['animal|grillo','#ffe0a3','#b06a2c',`<g ${K} fill="#8a4a24"><path d="M100 92q26 0 42 36 14 36-16 42-14 2-26-6-12 8-26 6-30-6-16-42 16-36 42-36z"/><ellipse cx="40" cy="94" rx="17" ry="24" transform="rotate(-24 40 94)"/><ellipse cx="78" cy="52" rx="18" ry="27" transform="rotate(-6 78 52)"/><ellipse cx="122" cy="52" rx="18" ry="27" transform="rotate(6 122 52)"/><ellipse cx="160" cy="94" rx="17" ry="24" transform="rotate(24 160 94)"/></g><path fill="#f2a37a" d="M100 112q18 0 26 24 4 18-12 18-8 0-14-4-6 4-14 4-16 0-12-18 8-24 26-24z"/>`],
+['human','#a8d8ff','#2338b8',`<g ${K}><path fill="#d92b1c" d="M10 74q90 26 180 0v34q-90 26-180 0z"/><path fill="#b91f12" d="M88 106l-44 70 28 8 38-66zM112 106l44 70-28 8-38-66z"/><path fill="#ff5a45" d="M76 76q24-12 48 0 8 24 0 46-24 12-48 0-8-22 0-46z"/><path fill="none" d="M88 84q-4 16 0 32M112 84q4 16 0 32"/></g>`],
+['','#b7f5e0','#1d2f7a',`<g ${K}><path fill="none" stroke-width="22" d="M20 132q80 6 160-66"/><circle cx="100" cy="100" r="52" fill="#2fc4a0"/><path fill="#1f8f7c" stroke="none" d="M120 53a50 50 0 1 1-66 66q56 0 66-66z"/><path fill="none" stroke-width="22" d="M20 132q80 6 160-66"/><path fill="none" stroke="#ffd84a" stroke-width="12" d="M20 132q80 6 160-66"/></g><g fill="#fff"><circle cx="36" cy="40" r="5"/><circle cx="168" cy="150" r="6"/><circle cx="150" cy="28" r="4"/><circle cx="82" cy="76" r="9"/></g>`]];
+function emblem(c){const e=EMB.find(x=>new RegExp(x[0],'i').test(c.r)),s=slug(c.n),k=[...s].reduce((a,ch)=>a*31+ch.charCodeAt()>>>0,7),n=8+k%4*2;
+  const rays=Array.from({length:n},(_,i)=>`<path d="M100 100L${[0,.5].map(o=>{const a=(i+o)/n*2*Math.PI+k%7;return (100+160*Math.cos(a)).toFixed(1)+' '+(100+160*Math.sin(a)).toFixed(1)}).join('L')}z"/>`).join('');
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><path fill="${e[2]}" d="M0 0h200v200H0z"/><g fill="${e[1]}" opacity=".32">${rays}</g><circle cx="100" cy="100" r="86" fill="${e[1]}"/><g transform="translate(22 22) scale(.78)">${e[3]}</g></svg>`}
+function pic(c){return `<div class="pic" data-s="${slug(c.n)}">${emblem(c)}</div>`}
 function loadPics(){document.querySelectorAll('.pic[data-s]').forEach(el=>{
   const s=el.dataset.s,list=imgs[s]?[imgs[s]]:['png','jpg','webp'].map(x=>`imagenes/${s}.${x}`),im=new Image();
   im.alt='';im.onload=()=>el.replaceChildren(im);im.onerror=()=>{if(list.length)im.src=list.shift()};im.src=list.shift()})}
